@@ -1,0 +1,198 @@
+---
+description: 编写 pytest 测试文件
+globs: test_*.py, *_test.py, tests/**/*.py, conftest.py
+alwaysApply: false
+---
+# pytest 测试规范
+
+## 命名规范
+
+```
+tests/
+├── conftest.py          # 共享 fixtures
+├── unit/test_*.py       # 单元测试
+└── integration/test_*.py
+```
+
+- 测试文件：`test_<module>.py`
+- 测试类：`Test<ClassName>`（无 `__init__`）
+- 测试函数：`test_<行为>_<场景>_<预期>`
+- Fixtures：名词形式，如 `db_connection`、`sample_user`
+
+```python
+def test_login_with_valid_credentials_succeeds(): ...
+def test_login_with_expired_token_raises_auth_error(): ...
+```
+
+---
+
+## Fixtures
+
+```python
+import pytest
+
+@pytest.fixture
+def db_connection() -> Database:
+    db = Database(":memory:")
+    yield db
+    db.close()
+
+@pytest.fixture
+def sample_user(db_connection: Database) -> User:
+    return db_connection.create_user(name="test")
+
+# 作用域: session > module > class > function(默认)
+@pytest.fixture(scope="session")
+def app_config(): ...
+
+@pytest.fixture(scope="module")
+def db_schema(): ...
+```
+
+---
+
+## 参数化
+
+```python
+@pytest.mark.parametrize("input_val,expected", [
+    ("hello", 5),
+    ("", 0),
+    ("世界", 2),
+])
+def test_string_length(input_val: str, expected: int) -> None:
+    assert len(input_val) == expected
+
+# 多参数组合
+@pytest.mark.parametrize("x", [1, 2])
+@pytest.mark.parametrize("y", [10, 20])
+def test_multiply(x: int, y: int) -> None:
+    assert x * y > 0
+
+# 使用 ids
+@pytest.mark.parametrize("status,ok", [
+    (200, True),
+    (404, False),
+], ids=["success", "not_found"])
+def test_status(status: int, ok: bool) -> None: ...
+```
+
+---
+
+## Mock
+
+```python
+from unittest.mock import Mock, patch
+
+def test_with_mock() -> None:
+    mock_svc = Mock()
+    mock_svc.get_user.return_value = {"id": 1}
+    result = process(mock_svc)
+    mock_svc.get_user.assert_called_once()
+
+@patch("myapp.services.fetch")
+def test_with_patch(mock_fetch: Mock) -> None:
+    mock_fetch.return_value = {"data": "ok"}
+    assert get_data() == {"data": "ok"}
+
+# pytest-mock（推荐）
+def test_mocker(mocker) -> None:
+    m = mocker.patch("myapp.api.call")
+    m.return_value = "ok"
+```
+
+---
+
+## 异步测试
+
+```python
+@pytest.mark.asyncio
+async def test_async_func() -> None:
+    result = await async_fetch()
+    assert result is not None
+
+@pytest.fixture
+async def async_client() -> AsyncClient:
+    async with AsyncClient() as c:
+        yield c
+```
+
+---
+
+## 标记
+
+```python
+@pytest.mark.slow
+def test_heavy(): ...
+
+@pytest.mark.skip(reason="待修复")
+def test_broken(): ...
+
+@pytest.mark.skipif(sys.platform == "win32", reason="仅 Unix")
+def test_unix(): ...
+
+@pytest.mark.xfail(reason="已知问题")
+def test_known_bug(): ...
+```
+
+---
+
+## 异常断言
+
+```python
+def test_raises() -> None:
+    with pytest.raises(ValueError, match=r"invalid"):
+        parse("bad")
+
+def test_raises_info() -> None:
+    with pytest.raises(KeyError) as exc:
+        get_missing()
+    assert "key" in str(exc.value)
+```
+
+---
+
+## 常用断言
+
+```python
+from pytest import approx
+
+assert 0.1 + 0.2 == approx(0.3)
+assert {"a", "b"} == {"b", "a"}
+assert "sub" in "substring"
+assert any([False, True])
+```
+
+---
+
+## 配置 pyproject.toml
+
+```toml
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+markers = ["slow: 耗时测试", "integration: 集成测试"]
+addopts = "-v --strict-markers"
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+```
+
+---
+
+## 常用命令
+
+```bash
+pytest                      # 全部测试
+pytest tests/unit/          # 指定目录
+pytest -k "login"           # 按名称
+pytest -m "not slow"        # 排除标记
+pytest -x                   # 失败即停
+pytest --lf                 # 仅失败项
+pytest -n auto              # 并行（xdist）
+pytest --cov=src            # 覆盖率
+```

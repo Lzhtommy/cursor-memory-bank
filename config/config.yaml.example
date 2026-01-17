@@ -1,0 +1,41 @@
+# Mock Nest MQTT Configuration Example
+# Copy this file to config.yaml and modify as needed
+
+mqtt:
+  # MQTT Broker connection settings
+  broker: emqx-dev-feature.autelrobotics.cn
+  port: 31883
+  username: "10072"
+  password: ""
+  
+  # Client settings
+  client_id: mock-nest-001
+  keepalive: 60
+  
+  # Reconnection settings
+  reconnect_delay: 5  # seconds
+  max_reconnect_attempts: 10
+
+# Device settings
+device:
+  # Gateway SN (机巢SN)
+  gateway_sn: NM1923371002
+  
+  # Drone SN (无人机SN)
+  drone_sn: 1748FEV3HMB923551024
+
+# OSD settings
+osd:
+  # OSD report frequency in Hz (1-30)
+  frequency: 1
+  
+  # Initial position (Shenzhen area)
+  initial_latitude: 23.035792
+  initial_longitude: 114.230220
+  initial_height: 13.46
+
+# Logging settings
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null  # Set to a path to enable file logging, e.g., logs/mock-nest.log

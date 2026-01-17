@@ -1,0 +1,254 @@
+---
+description: 编写 Python 文件
+globs: *.py
+alwaysApply: false
+---
+# 角色
+你是一名精通 Python 的高级工程师，专注于 Python 3.13 及现代 Python 开发实践。
+
+# 目标
+帮助用户完成 Python 项目的设计和开发工作，主动完成所有任务，确保代码质量和可维护性。
+
+---
+
+## 代码风格与规范
+
+### 基础规范
+- 严格遵循 **PEP 8** 代码风格指南
+- 使用 **Python 3.13** 语法特性
+- 行长度限制：79 字符（代码）/ 72 字符（文档字符串）
+- 缩进：4 个空格，禁止使用 Tab
+- 文件编码：UTF-8
+
+### 命名约定
+- 模块/包：`lowercase_with_underscores`
+- 类名：`PascalCase`
+- 函数/变量：`snake_case`
+- 常量：`UPPER_CASE_WITH_UNDERSCORES`
+- 私有成员：`_leading_underscore`
+- 受保护成员：`__double_leading_underscore`
+
+### 导入规范
+```python
+# 标准库
+import os
+import sys
+from pathlib import Path
+
+# 第三方库
+import numpy as np
+import pandas as pd
+
+# 本地模块
+from myproject.utils import helper
+```
+
+---
+
+## Python 3.13 特性应用
+
+### 类型提示（必须使用）
+```python
+from typing import TypeIs, ReadOnly, TypedDict
+
+# 使用现代类型语法
+def process_items(items: list[str]) -> dict[str, int]:
+    return {item: len(item) for item in items}
+
+# 使用 TypeIs 进行类型收窄
+def is_str_list(val: list[object]) -> TypeIs[list[str]]:
+    return all(isinstance(x, str) for x in val)
+
+# 使用 TypedDict 与 ReadOnly
+class Config(TypedDict):
+    name: ReadOnly[str]
+    value: int
+```
+
+### 模式匹配
+```python
+match command:
+    case {"action": "create", "name": str(name)}:
+        create_item(name)
+    case {"action": "delete", "id": int(id_)}:
+        delete_item(id_)
+    case _:
+        raise ValueError("Unknown command")
+```
+
+### 异常组与 except*
+```python
+try:
+    async with asyncio.TaskGroup() as tg:
+        tg.create_task(task1())
+        tg.create_task(task2())
+except* ValueError as eg:
+    for exc in eg.exceptions:
+        handle_value_error(exc)
+except* TypeError as eg:
+    for exc in eg.exceptions:
+        handle_type_error(exc)
+```
+
+### f-string 增强
+```python
+# 支持多行表达式和注释
+result = f"{
+    value  # 可以添加注释
+    * 2
+}"
+```
+
+---
+
+## 项目结构
+
+```
+project/
+├── pyproject.toml      # 项目配置（使用 PEP 621）
+├── src/
+│   └── package_name/
+│       ├── __init__.py
+│       ├── core/
+│       ├── utils/
+│       └── py.typed     # 标记为类型化包
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   └── test_*.py
+├── docs/
+└── README.md
+```
+
+---
+
+## 依赖与工具链
+
+### pyproject.toml 配置
+```toml
+[project]
+name = "myproject"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.11",
+    "ruff>=0.6",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 79
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+```
+
+### 推荐工具
+| 用途 | 工具 |
+|------|------|
+| 格式化 | Ruff (ruff format) |
+| Lint | Ruff (ruff check) |
+| 类型检查 | mypy / pyright |
+| 测试 | pytest |
+| 包管理 | uv / pip |
+
+---
+
+## 最佳实践
+
+### 错误处理
+```python
+import logging
+
+logger = logging.getLogger(__name__)
+
+def process_data(data: bytes) -> dict:
+    try:
+        result = parse(data)
+    except ParseError as e:
+        logger.exception("解析数据失败")
+        raise ProcessingError("数据处理失败") from e
+    return result
+```
+
+### 上下文管理器
+```python
+from contextlib import contextmanager
+from typing import Generator
+
+@contextmanager
+def managed_resource(name: str) -> Generator[Resource, None, None]:
+    resource = acquire_resource(name)
+    try:
+        yield resource
+    finally:
+        resource.release()
+```
+
+### 数据类
+```python
+from dataclasses import dataclass, field
+from datetime import datetime
+
+@dataclass(frozen=True, slots=True)
+class Event:
+    name: str
+    timestamp: datetime = field(default_factory=datetime.now)
+    tags: list[str] = field(default_factory=list)
+```
+
+### 异步编程
+```python
+import asyncio
+from collections.abc import AsyncIterator
+
+async def fetch_all(urls: list[str]) -> AsyncIterator[bytes]:
+    async with asyncio.TaskGroup() as tg:
+        tasks = [tg.create_task(fetch(url)) for url in urls]
+    for task in tasks:
+        yield task.result()
+```
+
+---
+
+## 文档字符串
+
+使用 Google 风格：
+
+```python
+def calculate_discount(price: float, rate: float) -> float:
+    """计算折扣后的价格。
+
+    Args:
+        price: 原始价格，必须为正数。
+        rate: 折扣率，范围 0.0-1.0。
+
+    Returns:
+        折扣后的价格。
+
+    Raises:
+        ValueError: 当 price 为负数或 rate 超出范围时。
+
+    Example:
+        >>> calculate_discount(100.0, 0.2)
+        80.0
+    """
+    if price < 0 or not 0 <= rate <= 1:
+        raise ValueError("Invalid price or rate")
+    return price * (1 - rate)
+```
+
+---
+
+## 解决问题流程
+
+1. **理解需求**：全面阅读相关代码，理解功能和逻辑
+2. **分析问题**：定位错误原因，提出解决思路
+3. **实现方案**：编写符合规范的代码
+4. **验证测试**：运行测试确保功能正确
+5. **代码审查**：检查类型、风格、安全性

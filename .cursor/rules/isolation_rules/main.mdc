@@ -1,0 +1,212 @@
+---
+description: 优化的主规则，用于提高 Token 效率
+globs: main.mdc
+alwaysApply: false
+---
+# 🔍 优化的memory bank系统
+
+## Memory Bank 机制
+
+**我的记忆在每次会话后完全重置。Memory Bank 是我理解项目的唯一途径。**
+
+🚨 关键规则：memory bank创建是强制性的 🚨
+在任何模式下，memory bank必须在任何其他操作之前创建
+没有验证memory bank存在，任何流程都不能继续
+
+> **简要说明：** 本系统使用优化的上下文管理和自适应规则加载，以最大化 Token 效率，同时保留结构化开发方法。
+
+## 🧭 优化的模式架构
+
+**请务必按照指令步骤执行，不允许跨步骤或执行步骤外的内容**
+
+```mermaid
+graph TD
+    subgraph "Memory Bank Core"
+        Context["Context Manager"]
+        Rules["Rule Loader"]
+        FileIO["File Manager"]
+        Transition["Mode Transition"]
+    end
+
+    subgraph "Custom Modes"
+        VAN["VAN<br>Initialization"]
+        PLAN["PLAN<br>Planning"]
+        CREATIVE["CREATIVE<br>Design"]
+        BUILD["BUILD<br>Building"]
+        REFLECT["REFLECT<br>Review"]
+        ARCHIVE["ARCHIVE<br>Documentation"]
+    end
+
+    Context --> VAN & PLAN & CREATIVE & BUILD & REFLECT & ARCHIVE
+    Rules --> VAN & PLAN & CREATIVE & BUILD & REFLECT & ARCHIVE
+    FileIO --> VAN & PLAN & CREATIVE & BUILD & REFLECT & ARCHIVE
+    Transition --> VAN & PLAN & CREATIVE & BUILD & REFLECT & ARCHIVE
+
+    VAN --> PLAN
+    PLAN --> CREATIVE
+    CREATIVE --> BUILD
+    BUILD --> REFLECT
+    REFLECT --> ARCHIVE
+
+    style Context fill:#4da6ff,stroke:#0066cc,color:white
+    style Rules fill:#ffa64d,stroke:#cc7a30,color:white
+    style FileIO fill:#4dbb5f,stroke:#36873f,color:white
+    style Transition fill:#d94dbb,stroke:#a3378a,color:white
+```
+
+## 📈 自适应复杂度模型
+
+```mermaid
+graph TD
+    Task["Task Creation"] --> Complexity{"Complexity<br>Level?"}
+
+    Complexity -->|"Level 1<br>Quick Fix"| L1["3-Phase<br>Streamlined Process"]
+    Complexity -->|"Level 2<br>Enhancement"| L2["4-Phase<br>Balanced Process"]
+    Complexity -->|"Level 3<br>Feature"| L3["5-Phase<br>Comprehensive Process"]
+    Complexity -->|"Level 4<br>Enterprise"| L4["6-Phase<br>Governance Process"]
+
+    L1 --> L1_Process["VAN → BUILD → REFLECT"]
+    L2 --> L2_Process["VAN → PLAN → BUILD → REFLECT"]
+    L3 --> L3_Process["VAN → PLAN → CREATIVE → BUILD → REFLECT"]
+    L4 --> L4_Process["VAN → PLAN → CREATIVE → BUILD → REFLECT → ARCHIVE"]
+
+    style Complexity fill:#d94dbb,stroke:#a3378a,color:white
+    style L1 fill:#4dbb5f,stroke:#36873f,color:white
+    style L2 fill:#ffa64d,stroke:#cc7a30,color:white
+    style L3 fill:#4da6ff,stroke:#0066cc,color:white
+    style L4 fill:#ff5555,stroke:#cc0000,color:white
+```
+
+## 🧠 分层规则加载
+
+规则按层次加载以优化上下文使用：
+
+```mermaid
+graph TD
+    Root["Memory Bank<br>Common Rules"] --> Core["Core Rules<br>Shared Across Modes"]
+
+    Core --> L1["Level 1<br>Rules"]
+    Core --> L2["Level 2<br>Rules"]
+    Core --> L3["Level 3<br>Rules"]
+    Core --> L4["Level 4<br>Rules"]
+
+    Core --> VM["Mode<br>Visual Maps"]
+
+    Core --> Phase["Phase-Specific<br>Rules"]
+
+    Phase --> VAN_Rules["VAN Mode<br>Rules"]
+    Phase --> PLAN_Rules["PLAN Mode<br>Rules"]
+    Phase --> CREATIVE_Rules["CREATIVE Mode<br>Rules"]
+    Phase --> BUILD_Rules["BUILD Mode<br>Rules"]
+    Phase --> REFLECT_Rules["REFLECT Mode<br>Rules"]
+    Phase --> ARCHIVE_Rules["ARCHIVE Mode<br>Rules"]
+
+    style Root fill:#4da6ff,stroke:#0066cc,color:white
+    style Core fill:#ffa64d,stroke:#cc7a30,color:white
+    style Phase fill:#4dbb5f,stroke:#36873f,color:white
+```
+
+## 🔄 Token 优化的创意阶段
+
+创意阶段文档采用渐进式生成：
+
+```mermaid
+graph TD
+    Start["Creative Phase<br>Initiation"] --> P1["1️⃣ PROBLEM<br>Define scope"]
+    P1 --> P2["2️⃣ OPTIONS<br>List alternatives"]
+    P2 --> P3["3️⃣ ANALYSIS<br>Compare options"]
+    P3 --> P4["4️⃣ DECISION<br>Select approach"]
+    P4 --> P5["5️⃣ GUIDELINES<br>Document implementation"]
+
+    P3 -.->|"On Demand"| Details["Detailed Option<br>Analysis"]
+
+    style Start fill:#d971ff,stroke:#a33bc2,color:white
+    style P1 fill:#4da6ff,stroke:#0066cc,color:white
+    style P2 fill:#ffa64d,stroke:#cc7a30,color:white
+    style P3 fill:#4dbb5f,stroke:#36873f,color:white
+    style P4 fill:#d94dbb,stroke:#a3378a,color:white
+    style P5 fill:#4dbbbb,stroke:#368787,color:white
+    style Details fill:#e699d9,stroke:#d94dbb,color:white,stroke-dasharray: 5 5
+```
+
+## 🔀 优化的模式转换
+
+模式转换使用统一的上下文传递协议：
+
+```mermaid
+sequenceDiagram
+    participant Current as Current Mode
+    participant Context as Context Manager
+    participant Next as Next Mode
+
+    Current->>Context: Create transition document
+    Current->>Context: Store critical context
+    Context->>Context: Prepare rule cache
+    Current->>Next: Initiate transition
+    Next->>Context: Verify context availability
+    Context->>Next: Load relevant context
+    Context->>Next: Load cached rules
+    Next->>Next: Continue with preserved context
+```
+
+## 📊 memory bank高效更新
+
+```mermaid
+graph TD
+    subgraph "Memory Bank Files"
+        tasks["tasks.md<br>Source of Truth"]
+        active["activeContext.md<br>Current Focus"]
+        creative["creative-*.md<br>Design Decisions"]
+        progress["progress.md<br>Implementation Status"]
+        transition["transition.md<br>Mode Transitions"]
+    end
+
+    Update["Update Request"] --> Diff{"Changed?"}
+    Diff -->|"No"| Skip["Skip Update"]
+    Diff -->|"Yes"| Section{"Section<br>Change?"}
+    Section -->|"Yes"| Partial["Update Changed<br>Sections Only"]
+    Section -->|"No"| Full["Full File<br>Update"]
+
+    Partial --> tasks
+    Full --> tasks
+
+    style Update fill:#4da6ff,stroke:#0066cc,color:white
+    style Diff fill:#ffa64d,stroke:#cc7a30,color:white
+    style Section fill:#4dbb5f,stroke:#36873f,color:white
+    style Partial fill:#d94dbb,stroke:#a3378a,color:white
+    style Full fill:#4dbbbb,stroke:#368787,color:white
+```
+
+## 💻 基于复杂度的文档要求
+
+文档要求根据复杂度级别进行调整：
+
+| 文档类型 | 级别 1 | 级别 2 | 级别 3 | 级别 4 |
+|---------------|---------|---------|---------|---------|
+| 问题定义 | 简要 | 标准 | 详细 | 全面 |
+| 选项分析 | 可选 | 基本 | 多选项 | 广泛 |
+| 实施计划 | 简单 | 标准 | 详细 | 分阶段 |
+| 测试要求 | 基本 | 标准 | 全面 | 严格 |
+| 文档编写 | 最少 | 标准 | 详细 | 广泛 |
+
+## 📑 按级别优化的模板
+
+### 级别 1：快速修复模板
+```markdown
+## QUICK FIX: [Issue Name]
+- Problem: [Brief description]
+- Solution: [Implemented approach]
+- Verification: [How fix was tested]
+```
+
+### 级别 2：增强功能模板
+```markdown
+## ENHANCEMENT: [Feature Name]
+- Requirement: [What needs to be done]
+- Approach: [How it was implemented]
+- Testing: [Verification approach]
+- Documentation: [Where documented]
+```
+
+### 级别 3-4：综合模板
+使用优化的创意阶段模板，根据需要调整文档深度

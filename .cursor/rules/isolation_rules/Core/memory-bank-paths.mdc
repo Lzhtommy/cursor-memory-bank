@@ -1,0 +1,23 @@
+---
+description: 定义核心memory bank文件的规范路径。
+globs: memory-bank-paths.mdc
+alwaysApply: true
+---
+
+# 核心memory bank文件位置
+
+**关键:** 所有核心memory bank文件位于项目根目录的 `memory-bank/` 目录中。除非明确指示用于归档目的，否则不要在此目录外创建或修改这些文件。
+
+* **任务文件:** `memory-bank/tasks.md` - 此文件用于活动的、进行中的任务跟踪，详细说明步骤、检查清单和组件列表。其内容，特别是详细的检查清单，在任务完成时合并到任务的主归档文档中。归档后，`tasks.md` 被清空以准备下一个任务。它是任务生命周期中的临时工作文档，其持久记录保存在任务的归档文件中。
+* **活动上下文文件:** `memory-bank/activeContext.md`
+* **进度文件:** `memory-bank/progress.md`
+* **项目简介文件:** `memory-bank/projectbrief.md`
+* **产品上下文文件:** `memory-bank/productContext.md`
+* **系统模式文件:** `memory-bank/systemPatterns.md`
+* **技术上下文文件:** `memory-bank/techContext.md`
+* **风格指南文件:** `memory-bank/style-guide.md`
+* **创意阶段文档:** `memory-bank/creative/creative-[feature_name].md`
+* **反思文档:** `memory-bank/reflection/reflection-[task_id].md`
+* **归档目录:** `memory-bank/archive/archive-[task_id].md`
+
+**验证要求:** 在对这些核心文件进行任何 `create_file` 或 `edit_file` 操作之前，验证路径以 `memory-bank/` 开头。如果尝试创建新的核心文件（例如，在项目开始时的 `tasks.md`），确保它创建在 `memory-bank/tasks.md`。
