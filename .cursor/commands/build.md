@@ -33,7 +33,6 @@ Load: .cursor/rules/isolation_rules/visual-maps/build-mode-map.mdc
 **级别 1:**
 ```
 Load: .cursor/rules/isolation_rules/Level1/workflow-level1.mdc
-Load: .cursor/rules/isolation_rules/Level1/optimized-workflow-level1.mdc
 ```
 
 **级别 2:**

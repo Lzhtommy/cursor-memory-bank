@@ -24,7 +24,7 @@ Load: .cursor/rules/isolation_rules/Core/file-verification.mdc
 
 ### 步骤 2: 加载 VAN 模式映射
 ```
-Load: .cursor/rules/isolation_rules/visual-maps/van_mode_split/van-mode-map.mdc
+Load: .cursor/rules/isolation_rules/visual-maps/van-mode-map.mdc
 ```
 
 ### 步骤 3: 根据任务分析加载复杂度特定规则

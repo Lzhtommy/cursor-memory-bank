@@ -229,7 +229,7 @@ flowchart LR
   - 缓解措施: [策略]
 
 ### 质量保证
-- [此阶段的 QA 方法]
+- [此阶段的验证方法]
 - [测试要求]
 
 ### 退出标准
@@ -253,8 +253,8 @@ flowchart TD
 
     Start([开始阶段<br>验证]) --> CodeReview[进行代码<br>评审]
     CodeReview --> TestExecution[执行自动化<br>测试]
-    TestExecution --> QAVerification[执行 QA<br>验证]
-    QAVerification --> ArchReview[进行架构<br>评审]
+    TestExecution --> PhaseVerification[执行阶段<br>验证]
+    PhaseVerification --> ArchReview[进行架构<br>评审]
     ArchReview --> StakeholderReview[进行干系人<br>评审]
     StakeholderReview --> Checklist[完成验证<br>清单]
     Checklist --> ExitCriteria{所有退出<br>标准满足?}
@@ -267,15 +267,15 @@ flowchart TD
 
     CodeReview -.-> CodeReport((代码评审<br>报告))
     TestExecution -.-> TestReport((测试<br>报告))
-    QAVerification -.-> QAReport((QA<br>报告))
+    PhaseVerification -.-> VerifReport((阶段验证<br>报告))
     ArchReview -.-> ArchReport((架构<br>报告))
     StakeholderReview -.-> StakeReport((干系人<br>报告))
     Checklist -.-> CheckDoc((验证<br>清单))
 
     class Start,Complete milestone
-    class CodeReview,TestExecution,QAVerification,ArchReview,StakeholderReview,Checklist,Approval,Issues,Remediation,Retest activity
+    class CodeReview,TestExecution,PhaseVerification,ArchReview,StakeholderReview,Checklist,Approval,Issues,Remediation,Retest activity
     class ExitCriteria decision
-    class CodeReport,TestReport,QAReport,ArchReport,StakeReport,CheckDoc artifact
+    class CodeReport,TestReport,VerifReport,ArchReport,StakeReport,CheckDoc artifact
 ```
 
 ### 阶段验证清单模板
