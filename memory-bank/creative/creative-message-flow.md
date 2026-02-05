@@ -82,8 +82,8 @@ MQTT回调将消息放入队列，独立工作线程消费处理。
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                     MQTT消息到达                                  │
-│  Topic: thing/product/{gateway_sn}/services                      │
-│     或: thing/product/{gateway_sn}/drc/down                       │
+│  Topic: thing/product/{nest_sn}/services                      │
+│     或: thing/product/{nest_sn}/drc/down                       │
 └─────────────────────────────────────────────────────────────────┘
                                    │
                                    ▼
@@ -153,7 +153,7 @@ MQTT回调将消息放入队列，独立工作线程消费处理。
 │  │          "tid": message["tid"],                              ││
 │  │          "timestamp": int(time.time() * 1000),               ││
 │  │          "method": message["method"],                        ││
-│  │          "gateway": self.gateway_sn,                         ││
+│  │          "gateway": self.nest_sn,                         ││
 │  │          "data": {                                           ││
 │  │              "result": 0,                                    ││
 │  │              **({"output": output} if output else {})        ││
@@ -168,9 +168,9 @@ MQTT回调将消息放入队列，独立工作线程消费处理。
 │  ┌─────────────────────────────────────────────────────────────┐│
 │  │  # 根据原始主题确定回复主题                                     ││
 │  │  if "services" in original_topic:                            ││
-│  │      reply_topic = f"thing/product/{gateway_sn}/services_reply"│
+│  │      reply_topic = f"thing/product/{nest_sn}/services_reply"│
 │  │  elif "drc/down" in original_topic:                          ││
-│  │      reply_topic = f"thing/product/{gateway_sn}/drc/up"      ││
+│  │      reply_topic = f"thing/product/{nest_sn}/drc/up"      ││
 │  │                                                              ││
 │  │  self.client.publish(reply_topic, json.dumps(response))      ││
 │  └─────────────────────────────────────────────────────────────┘│

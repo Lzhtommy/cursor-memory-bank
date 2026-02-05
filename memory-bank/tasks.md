@@ -2,13 +2,28 @@
 
 ## 当前任务
 
+**状态:** 无进行中任务，等待新任务
+
+使用 `/van` 后跟任务描述以开始新任务。
+
+## 已完成任务
+
+| 任务ID | 描述 | 完成日期 | 归档 |
+|--------|------|----------|------|
+| TASK-002 | gateway_sn 统一为 nest_sn | 2026-02-05 | [archive-TASK-002.md](archive/archive-TASK-002.md) |
+| TASK-001 | Mock-Nest 无人机机巢 MQTT Mock 项目 | 2026-01-17 | [archive-TASK-001.md](archive/archive-TASK-001.md) |
+
+---
+
+## 历史任务摘要（TASK-001）
+
 **任务描述:** 基于Python开发一个无人机机巢MQTT mock项目，模拟所有指令的接受与回复，以及OSD消息的定时上报
 
 **任务ID:** TASK-001
 **创建时间:** 2026-01-16
-**状态:** 初始化中
+**状态:** 已完成并归档
 
-## 复杂度分析
+### 原复杂度分析（TASK-001）
 
 ### 任务评估
 - **范围:** 系统级 - 需要实现完整的MQTT通信系统
@@ -44,13 +59,13 @@
    - 连接状态管理
 
 2. **指令接收与回复**
-   - 订阅下行指令主题 (`thing/product/{gateway_sn}/services`)
+   - 订阅下行指令主题 (`thing/product/{nest_sn}/services`)
    - 解析接收到的指令
-   - 生成并发送回复到 (`thing/product/{gateway_sn}/services_reply`)
+   - 生成并发送回复到 (`thing/product/{nest_sn}/services_reply`)
 
 3. **OSD消息定时上报**
    - 定时生成OSD数据（机巢和无人机）
-   - 发布到事件主题 (`thing/product/{gateway_sn}/events`)
+   - 发布到事件主题 (`thing/product/{nest_sn}/events`)
    - 支持可配置的上报频率
 
 4. **指令类型支持**
@@ -89,17 +104,17 @@
    - 连接状态监控和日志
 
 2. **指令接收与处理**
-   - 订阅下行指令主题：`thing/product/{gateway_sn}/services`
-   - 订阅DRC下行主题：`thing/product/{gateway_sn}/drc/down`
+   - 订阅下行指令主题：`thing/product/{nest_sn}/services`
+   - 订阅DRC下行主题：`thing/product/{nest_sn}/drc/down`
    - 解析JSON格式的MQTT消息
    - 根据`method`字段路由到对应的处理器
    - 生成标准格式的回复消息
-   - 发布回复到：`thing/product/{gateway_sn}/services_reply` 或 `thing/product/{gateway_sn}/drc/up`
+   - 发布回复到：`thing/product/{nest_sn}/services_reply` 或 `thing/product/{nest_sn}/drc/up`
 
 3. **OSD消息定时上报**
    - 生成机巢OSD数据（参考`docs/osd-mqtt-example.md`）
    - 生成无人机OSD数据（参考`docs/osd-mqtt-example.md`）
-   - 定时发布到事件主题：`thing/product/{gateway_sn}/events`
+   - 定时发布到事件主题：`thing/product/{nest_sn}/events`
    - 支持可配置的上报频率（默认1Hz）
    - OSD数据应包含合理的模拟值
 
@@ -599,7 +614,7 @@ def mqtt_config():
         "port": 1883,
         "username": "test_user",
         "password": "test_pass",
-        "gateway_sn": "TEST_GATEWAY_SN"
+        "nest_sn": "TEST_GATEWAY_SN"
     }
 
 @pytest.fixture

@@ -26,14 +26,14 @@ class MessageRouter:
     根据消息的method字段路由到对应的处理器。
     """
     
-    def __init__(self, gateway_sn: str, state_manager: Optional[Any] = None):
+    def __init__(self, nest_sn: str, state_manager: Optional[Any] = None):
         """初始化路由器
         
         Args:
-            gateway_sn: 网关SN
+            nest_sn: 机巢SN
             state_manager: 状态管理器实例
         """
-        self.gateway_sn = gateway_sn
+        self.nest_sn = nest_sn
         self.state_manager = state_manager
         
         # 处理器实例缓存
@@ -115,7 +115,7 @@ class MessageRouter:
         handler_class = self._registry.get(method)
         if handler_class:
             # 创建实例并缓存
-            instance = handler_class(self.gateway_sn, self.state_manager)
+            instance = handler_class(self.nest_sn, self.state_manager)
             self._handler_instances[method] = instance
             return instance
         
@@ -135,7 +135,7 @@ class MessageRouter:
             "tid": message.get("tid", ""),
             "timestamp": int(time.time() * 1000),
             "method": message.get("method", ""),
-            "gateway": self.gateway_sn,
+            "gateway": self.nest_sn,
             "data": {
                 "result": -1,
                 "error_msg": f"Unknown method: {message.get('method')}",
@@ -163,7 +163,7 @@ class MessageRouter:
             "tid": message.get("tid", ""),
             "timestamp": int(time.time() * 1000),
             "method": message.get("method", ""),
-            "gateway": self.gateway_sn,
+            "gateway": self.nest_sn,
             "data": {
                 "result": result_code,
                 "error_msg": error_msg,

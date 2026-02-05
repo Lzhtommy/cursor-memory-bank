@@ -27,15 +27,15 @@
 ## MQTT主题结构
 
 ### 下行指令（订阅）
-- `thing/product/{gateway_sn}/services` - 接收指令
+- `thing/product/{nest_sn}/services` - 接收指令
 
 ### 上行回复（发布）
-- `thing/product/{gateway_sn}/services_reply` - 指令回复
-- `thing/product/{gateway_sn}/events` - 事件上报（OSD等）
+- `thing/product/{nest_sn}/services_reply` - 指令回复
+- `thing/product/{nest_sn}/events` - 事件上报（OSD等）
 
 ### DRC主题（指令飞行）
-- `thing/product/{gateway_sn}/drc/down` - DRC下行
-- `thing/product/{gateway_sn}/drc/up` - DRC上行
+- `thing/product/{nest_sn}/drc/down` - DRC下行
+- `thing/product/{nest_sn}/drc/up` - DRC上行
 
 ## 消息格式
 
@@ -47,7 +47,7 @@
   "timestamp": 1234567890,
   "method": "method_name",
   "data": {},
-  "gateway": "gateway_sn"
+  "gateway": "nest_sn"
 }
 ```
 

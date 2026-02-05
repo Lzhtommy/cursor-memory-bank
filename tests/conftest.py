@@ -27,7 +27,7 @@ def mqtt_config():
 def device_config():
     """设备配置fixture"""
     return {
-        "gateway_sn": "TEST_GATEWAY_SN",
+        "nest_sn": "TEST_GATEWAY_SN",
         "drone_sn": "TEST_DRONE_SN",
     }
 
@@ -99,7 +99,7 @@ def mock_state_manager():
     from state_manager import DockState, DroneState
     
     manager = Mock()
-    manager.gateway_sn = "TEST_GATEWAY_SN"
+    manager.nest_sn = "TEST_GATEWAY_SN"
     manager.get_dock_state = Mock(return_value=DockState())
     manager.get_drone_state = Mock(return_value=DroneState())
     manager.update_dock_state = Mock()

@@ -39,13 +39,13 @@ class MockNest:
         
         # 初始化状态管理器
         self.state_manager = StateManager(
-            gateway_sn=config.device.gateway_sn,
+            nest_sn=config.device.nest_sn,
             drone_sn=config.device.drone_sn,
         )
         
         # 初始化消息路由器
         self.router = MessageRouter(
-            gateway_sn=config.device.gateway_sn,
+            nest_sn=config.device.nest_sn,
             state_manager=self.state_manager,
         )
         
@@ -59,7 +59,7 @@ class MockNest:
         # 初始化OSD生成器和调度器
         self.osd_generator = OSDGenerator(
             state_manager=self.state_manager,
-            gateway_sn=config.device.gateway_sn,
+            nest_sn=config.device.nest_sn,
         )
         
         self.scheduler = SyncOSDScheduler(
@@ -82,7 +82,7 @@ class MockNest:
         
         # 显示配置信息
         logger.info(f"MQTT Broker: {self.config.mqtt.broker}:{self.config.mqtt.port}")
-        logger.info(f"Gateway SN: {self.config.device.gateway_sn}")
+        logger.info(f"Nest SN: {self.config.device.nest_sn}")
         logger.info(f"Drone SN: {self.config.device.drone_sn}")
         logger.info(f"OSD频率: {self.config.osd.frequency}Hz")
         logger.info(f"已注册处理器: {len(self.router.get_registered_methods())}个")

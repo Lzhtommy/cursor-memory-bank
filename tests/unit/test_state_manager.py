@@ -59,7 +59,7 @@ class TestStateManager:
     def test_create_manager(self):
         """TC_STM_001: 初始化状态"""
         manager = StateManager("GATEWAY_SN", "DRONE_SN")
-        assert manager.gateway_sn == "GATEWAY_SN"
+        assert manager.nest_sn == "GATEWAY_SN"
         assert manager.drone_sn == "DRONE_SN"
     
     def test_singleton(self):
@@ -68,7 +68,7 @@ class TestStateManager:
         manager2 = StateManager("GATEWAY_SN_2")
         assert manager1 is manager2
         # 第一次初始化的值应该保留
-        assert manager1.gateway_sn == "GATEWAY_SN_1"
+        assert manager1.nest_sn == "GATEWAY_SN_1"
     
     def test_get_dock_state(self):
         """TC_STM_002: 获取机巢状态"""

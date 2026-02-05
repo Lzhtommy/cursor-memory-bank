@@ -2,14 +2,13 @@
 
 ## 当前焦点
 
-**阶段:** ✅ TASK-001 已完成并归档
+**阶段:** 无进行中任务
 
-**上一任务:**
-- Mock-Nest 无人机机巢MQTT Mock项目
-- 完成日期: 2026-01-17
-- 归档位置: `memory-bank/archive/archive-TASK-001.md`
+**最近完成:** TASK-002（gateway_sn 统一为 nest_sn）已于 2026-02-05 归档 → [archive-TASK-002.md](archive/archive-TASK-002.md)
 
-**当前状态:** 等待新任务
+**上一任务:** Mock-Nest 无人机机巢 MQTT Mock 项目（TASK-001），归档于 2026-01-17 → [archive-TASK-001.md](archive/archive-TASK-001.md)
+
+**当前状态:** 等待新任务。使用 `/van` 后跟任务描述以开始。
 
 ## 状态
 

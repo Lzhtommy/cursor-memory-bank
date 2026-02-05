@@ -136,7 +136,7 @@ class StateManager:
     _instance: Optional["StateManager"] = None
     _lock = threading.Lock()
     
-    def __new__(cls, gateway_sn: str = "NM1923371002", drone_sn: str = "1748FEV3HMB923551024"):
+    def __new__(cls, nest_sn: str = "NM1923371002", drone_sn: str = "1748FEV3HMB923551024"):
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
@@ -145,18 +145,18 @@ class StateManager:
                     cls._instance = instance
         return cls._instance
     
-    def __init__(self, gateway_sn: str = "NM1923371002", drone_sn: str = "1748FEV3HMB923551024"):
+    def __init__(self, nest_sn: str = "NM1923371002", drone_sn: str = "1748FEV3HMB923551024"):
         if self._initialized:
             return
         
-        self.gateway_sn = gateway_sn
+        self.nest_sn = nest_sn
         self.drone_sn = drone_sn
         self._dock_state = DockState()
         self._drone_state = DroneState(sn=drone_sn)
         self._state_lock = threading.RLock()
         self._initialized = True
         
-        logger.info(f"状态管理器初始化: gateway_sn={gateway_sn}, drone_sn={drone_sn}")
+        logger.info(f"状态管理器初始化: nest_sn={nest_sn}, drone_sn={drone_sn}")
     
     # ===== 读取方法 =====
     

@@ -237,7 +237,7 @@ class StateManager:
     _instance = None
     _lock = threading.Lock()
     
-    def __new__(cls, gateway_sn: str = "NM1923371002"):
+    def __new__(cls, nest_sn: str = "NM1923371002"):
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
@@ -245,11 +245,11 @@ class StateManager:
                     cls._instance._initialized = False
         return cls._instance
     
-    def __init__(self, gateway_sn: str = "NM1923371002"):
+    def __init__(self, nest_sn: str = "NM1923371002"):
         if self._initialized:
             return
         
-        self.gateway_sn = gateway_sn
+        self.nest_sn = nest_sn
         self._dock_state = DockState()
         self._drone_state = DroneState()
         self._state_lock = threading.RLock()

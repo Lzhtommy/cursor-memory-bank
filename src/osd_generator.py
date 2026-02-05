@@ -21,15 +21,15 @@ class OSDGenerator:
     根据StateManager中的状态生成OSD数据。
     """
     
-    def __init__(self, state_manager: StateManager, gateway_sn: str):
+    def __init__(self, state_manager: StateManager, nest_sn: str):
         """初始化OSD生成器
         
         Args:
             state_manager: 状态管理器实例
-            gateway_sn: 网关SN
+            nest_sn: 机巢SN
         """
         self.state_manager = state_manager
-        self.gateway_sn = gateway_sn
+        self.nest_sn = nest_sn
     
     def generate_dock_osd(self) -> Dict[str, Any]:
         """生成机巢OSD数据
@@ -43,7 +43,7 @@ class OSDGenerator:
             "bid": str(uuid.uuid4()),
             "tid": str(uuid.uuid4()),
             "timestamp": int(time.time() * 1000),
-            "gateway": self.gateway_sn,
+            "gateway": self.nest_sn,
             "method": "osd",
             "data": {
                 # 基础状态
@@ -144,7 +144,7 @@ class OSDGenerator:
                     {
                         "error_status": 0,
                         "status": 1,
-                        "video_id": f"{self.gateway_sn}/10165-0-0/normal-0",
+                        "video_id": f"{self.nest_sn}/10165-0-0/normal-0",
                         "video_quality": 0,
                         "video_type": "normal"
                     }
@@ -158,7 +158,7 @@ class OSDGenerator:
                         {
                             "available_video_number": 1,
                             "coexist_video_number_max": 1,
-                            "sn": self.gateway_sn,
+                            "sn": self.nest_sn,
                             "camera_list": [
                                 {
                                     "availabe_camera_positions": [0],
@@ -225,7 +225,7 @@ class OSDGenerator:
             "bid": str(uuid.uuid4()),
             "tid": str(uuid.uuid4()),
             "timestamp": int(time.time() * 1000),
-            "gateway": self.gateway_sn,
+            "gateway": self.nest_sn,
             "method": "osd",
             "data": {
                 # SN

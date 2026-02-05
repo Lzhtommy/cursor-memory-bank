@@ -22,12 +22,12 @@ class TestBaseHandler:
     @pytest.fixture
     def handler_instance(self):
         """处理器实例fixture"""
-        return ConcreteHandler(gateway_sn="TEST_GATEWAY")
+        return ConcreteHandler(nest_sn="TEST_GATEWAY")
     
     def test_create_handler(self, handler_instance):
         """测试创建处理器"""
         assert handler_instance is not None
-        assert handler_instance.gateway_sn == "TEST_GATEWAY"
+        assert handler_instance.nest_sn == "TEST_GATEWAY"
     
     def test_success_response(self, handler_instance):
         """TC_BH_001, TC_BH_002: 创建成功回复"""

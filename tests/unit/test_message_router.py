@@ -15,12 +15,12 @@ class TestMessageRouter:
     @pytest.fixture
     def router(self):
         """路由器fixture"""
-        return MessageRouter(gateway_sn="TEST_GATEWAY_SN")
+        return MessageRouter(nest_sn="TEST_GATEWAY_SN")
     
     def test_create_router(self, router):
         """测试创建路由器"""
         assert router is not None
-        assert router.gateway_sn == "TEST_GATEWAY_SN"
+        assert router.nest_sn == "TEST_GATEWAY_SN"
     
     def test_registered_handlers(self, router):
         """TC_RTR_005: 获取所有已注册处理器"""

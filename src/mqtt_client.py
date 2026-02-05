@@ -47,15 +47,15 @@ class MQTTClient:
         self._reconnect_count = 0
         
         # 构建主题
-        gateway_sn = device_config.gateway_sn
+        nest_sn = device_config.nest_sn
         self._topics = {
             # 订阅的下行主题
-            "services": f"thing/product/{gateway_sn}/services",
-            "drc_down": f"thing/product/{gateway_sn}/drc/down",
+            "services": f"thing/product/{nest_sn}/services",
+            "drc_down": f"thing/product/{nest_sn}/drc/down",
             # 发布的上行主题
-            "services_reply": f"thing/product/{gateway_sn}/services_reply",
-            "drc_up": f"thing/product/{gateway_sn}/drc/up",
-            "events": f"thing/product/{gateway_sn}/events",
+            "services_reply": f"thing/product/{nest_sn}/services_reply",
+            "drc_up": f"thing/product/{nest_sn}/drc/up",
+            "events": f"thing/product/{nest_sn}/events",
         }
     
     @property

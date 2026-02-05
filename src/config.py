@@ -29,7 +29,7 @@ class MQTTConfig:
 @dataclass
 class DeviceConfig:
     """设备配置"""
-    gateway_sn: str = "NM1923371002"
+    nest_sn: str = "NM1923371002"
     drone_sn: str = "1748FEV3HMB923551024"
 
 
@@ -68,7 +68,7 @@ def _apply_env_overrides(config: Config) -> None:
     - MQTT_USERNAME
     - MQTT_PASSWORD
     - MQTT_CLIENT_ID
-    - DEVICE_GATEWAY_SN
+    - DEVICE_NEST_SN
     - DEVICE_DRONE_SN
     - OSD_FREQUENCY
     - LOG_LEVEL
@@ -86,8 +86,8 @@ def _apply_env_overrides(config: Config) -> None:
         config.mqtt.client_id = client_id
     
     # 设备配置
-    if gateway_sn := os.environ.get("DEVICE_GATEWAY_SN"):
-        config.device.gateway_sn = gateway_sn
+    if nest_sn := os.environ.get("DEVICE_NEST_SN"):
+        config.device.nest_sn = nest_sn
     if drone_sn := os.environ.get("DEVICE_DRONE_SN"):
         config.device.drone_sn = drone_sn
     
@@ -157,7 +157,7 @@ def load_config(config_path: Optional[str] = None) -> Config:
             # 解析设备配置
             if device_data := data.get("device"):
                 config.device = DeviceConfig(
-                    gateway_sn=device_data.get("gateway_sn", config.device.gateway_sn),
+                    nest_sn=device_data.get("nest_sn", config.device.nest_sn),
                     drone_sn=device_data.get("drone_sn", config.device.drone_sn),
                 )
             

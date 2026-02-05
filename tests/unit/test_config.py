@@ -74,7 +74,7 @@ mqtt:
   username: test_user
   password: test_pass
 device:
-  gateway_sn: TEST_GATEWAY
+  nest_sn: TEST_GATEWAY
   drone_sn: TEST_DRONE
 osd:
   frequency: 5
@@ -92,7 +92,7 @@ logging:
                 assert config.mqtt.broker == "test-broker.com"
                 assert config.mqtt.port == 8883
                 assert config.mqtt.username == "test_user"
-                assert config.device.gateway_sn == "TEST_GATEWAY"
+                assert config.device.nest_sn == "TEST_GATEWAY"
                 assert config.osd.frequency == 5
                 assert config.logging.level == "DEBUG"
             finally:
@@ -102,7 +102,7 @@ logging:
         """TC_CFG_003: 环境变量覆盖配置"""
         monkeypatch.setenv("MQTT_BROKER", "env-broker.com")
         monkeypatch.setenv("MQTT_PORT", "9999")
-        monkeypatch.setenv("DEVICE_GATEWAY_SN", "ENV_GATEWAY")
+        monkeypatch.setenv("DEVICE_NEST_SN", "ENV_GATEWAY")
         monkeypatch.setenv("OSD_FREQUENCY", "10")
         monkeypatch.setenv("LOG_LEVEL", "ERROR")
         
@@ -111,7 +111,7 @@ logging:
         
         assert config.mqtt.broker == "env-broker.com"
         assert config.mqtt.port == 9999
-        assert config.device.gateway_sn == "ENV_GATEWAY"
+        assert config.device.nest_sn == "ENV_GATEWAY"
         assert config.osd.frequency == 10
         assert config.logging.level == "ERROR"
     

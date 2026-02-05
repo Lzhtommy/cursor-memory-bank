@@ -33,7 +33,7 @@ Load: .cursor/rules/isolation_rules/visual-maps/van-mode-map.mdc
 - **级别 2-4:** 加载计划模式规则 (转换到 PLAN 命令)
 
 ## 工作流程
-**此流程不编写代码**
+**此流程不执行任务**
 
 1. **平台检测**
    - 检测操作系统
@@ -58,6 +58,8 @@ Load: .cursor/rules/isolation_rules/visual-maps/van-mode-map.mdc
    - 在 `memory-bank/tasks.md` 中更新复杂度确定
    - 在 `memory-bank/activeContext.md` 中更新当前焦点
 
+6. **等待用户确认**
+
 ## 使用方法
 
 输入 `/van` 后跟任务描述或初始化请求。
@@ -69,5 +71,5 @@ Load: .cursor/rules/isolation_rules/visual-maps/van-mode-map.mdc
 
 ## 后续步骤
 
-- **级别 1 任务:** 直接进入 `/build` 命令
+- **级别 1 任务:** 进入 `/build` 命令
 - **级别 2-4 任务:** 使用 `/plan` 命令进行详细规划

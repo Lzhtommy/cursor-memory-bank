@@ -18,8 +18,8 @@ mqtt:
 
 # Device settings
 device:
-  # Gateway SN (机巢SN)
-  gateway_sn: NM1923371002
+  # Nest SN (机巢SN)
+  nest_sn: NM1923371002
   
   # Drone SN (无人机SN)
   drone_sn: 1748FEV3HMB923551024

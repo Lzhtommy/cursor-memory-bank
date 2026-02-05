@@ -669,7 +669,7 @@ Joystick 是一个无人机综合控制功能，若不可用，则无法使用 d
 
 `\{    "bid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxx",    "data": \{        "payload_index": "68-0-0",        "pitch_angle": -45.0,    \},    "tid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxx",    "timestamp": 1654070968655,    "method": "gimbal_rotate_angle"\}`
 
-**Topic:** thing/product/{gateway_sn}/services_reply
+**Topic:** thing/product/{nest_sn}/services_reply
 
 **Direction:** up
 

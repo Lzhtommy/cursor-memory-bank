@@ -69,14 +69,14 @@ class BaseHandler(ABC):
     
     _method: str = ""  # 由装饰器设置
     
-    def __init__(self, gateway_sn: str, state_manager: Optional[Any] = None):
+    def __init__(self, nest_sn: str, state_manager: Optional[Any] = None):
         """初始化处理器
         
         Args:
-            gateway_sn: 网关SN（机巢SN）
+            nest_sn: 机巢SN
             state_manager: 状态管理器实例（可选）
         """
-        self.gateway_sn = gateway_sn
+        self.nest_sn = nest_sn
         self.state_manager = state_manager
     
     @abstractmethod
@@ -110,7 +110,7 @@ class BaseHandler(ABC):
             "tid": message.get("tid", ""),
             "timestamp": int(time.time() * 1000),
             "method": message.get("method", ""),
-            "gateway": self.gateway_sn,
+            "gateway": self.nest_sn,
             "data": {
                 "result": 0,
             }
@@ -142,7 +142,7 @@ class BaseHandler(ABC):
             "tid": message.get("tid", ""),
             "timestamp": int(time.time() * 1000),
             "method": message.get("method", ""),
-            "gateway": self.gateway_sn,
+            "gateway": self.nest_sn,
             "data": {
                 "result": result_code,
             }

@@ -29,7 +29,7 @@ class TestMQTTClient:
     def device_config(self):
         """设备配置fixture"""
         return DeviceConfig(
-            gateway_sn="TEST_GATEWAY_SN",
+            nest_sn="TEST_GATEWAY_SN",
             drone_sn="TEST_DRONE_SN",
         )
     
@@ -43,7 +43,7 @@ class TestMQTTClient:
         """TC_MQTT_001: 创建MQTT客户端实例"""
         assert mqtt_client is not None
         assert mqtt_client.mqtt_config.broker == "test.mqtt.com"
-        assert mqtt_client.device_config.gateway_sn == "TEST_GATEWAY_SN"
+        assert mqtt_client.device_config.nest_sn == "TEST_GATEWAY_SN"
     
     def test_topics_mapping(self, mqtt_client):
         """TC_MQTT_007: 主题映射正确"""

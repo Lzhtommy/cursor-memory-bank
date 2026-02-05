@@ -119,7 +119,7 @@
 ┌─────────────────────────────────────────────────────────────────┐
 │                     Scheduler (定时发布)                          │
 │  - 以配置频率调用generate_*_osd                                   │
-│  - 发布到 thing/product/{gateway_sn}/events                      │
+│  - 发布到 thing/product/{nest_sn}/events                      │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -198,9 +198,9 @@ class DroneState:
 
 ```python
 class OSDGenerator:
-    def __init__(self, state_manager: StateManager, gateway_sn: str):
+    def __init__(self, state_manager: StateManager, nest_sn: str):
         self.state_manager = state_manager
-        self.gateway_sn = gateway_sn
+        self.nest_sn = nest_sn
     
     def generate_dock_osd(self) -> dict:
         state = self.state_manager.get_dock_state()
@@ -208,7 +208,7 @@ class OSDGenerator:
             "bid": str(uuid.uuid4()),
             "tid": str(uuid.uuid4()),
             "timestamp": int(time.time() * 1000),
-            "gateway": self.gateway_sn,
+            "gateway": self.nest_sn,
             "data": {
                 "cover_state": state.cover_state,
                 "drone_in_dock": state.drone_in_dock,
@@ -264,7 +264,7 @@ class Scheduler:
             dock_osd = self.osd_generator.generate_dock_osd()
             drone_osd = self.osd_generator.generate_drone_osd()
             
-            topic = f"thing/product/{self.gateway_sn}/events"
+            topic = f"thing/product/{self.nest_sn}/events"
             self.mqtt_client.publish(topic, json.dumps(dock_osd))
             self.mqtt_client.publish(topic, json.dumps(drone_osd))
             
