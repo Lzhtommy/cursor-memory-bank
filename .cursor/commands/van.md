@@ -33,6 +33,7 @@ Load: .cursor/rules/isolation_rules/visual-maps/van_mode_split/van-mode-map.mdc
 - **级别 2-4:** 加载计划模式规则 (转换到 PLAN 命令)
 
 ## 工作流程
+**此流程不编写代码**
 
 1. **平台检测**
    - 检测操作系统
@@ -50,7 +51,7 @@ Load: .cursor/rules/isolation_rules/visual-maps/van_mode_split/van-mode-map.mdc
    - 确定复杂度级别 (1-4)
 
 4. **基于复杂度路由**
-   - **级别 1:** 继续在 VAN 模式，进入实施
+   - **级别 1:** 转换到 `/build` 命令
    - **级别 2-4:** 转换到 `/plan` 命令
 
 5. **更新memory bank**
