@@ -74,21 +74,31 @@
 
 ## 如何使用
 
-1. **从初始化开始**  
+### 初始化步骤（首次或新克隆项目时执行一次）
+
+1. **项目规则初始化（执行一次）**  
+   按 [`.cursor/commands/rules-init.md`](.cursor/commands/rules-init.md) 执行：扫描项目（配置、技术栈、目录结构、现有规范），在 `.cursor/rules/` 下自动生成或更新规则文件：
+   - `project-architecture.mdc`：项目架构与目录结构
+   - `{language}-rules.mdc` / `{language}-test-rules.mdc`：开发与测试规范（按检测到的语言）
+   - `build-rules.mdc`：构建与部署规范
+   - `develop-rules.mdc`：开发流程规范（TDD）  
+   若已存在同名文件，会询问是否覆盖；生成后请按项目实际情况微调。
+
+2. **从 VAN 开始日常任务**  
    在 Cursor 中输入：`/van` 或 `/van [任务描述]`  
    - 会检测平台、校验/创建 Memory Bank、分析任务并判定复杂度，然后提示你进入 `/plan` 或 `/build`。
 
-2. **按提示切换模式**  
+3. **按提示切换模式**  
    - 复杂度 2–4：完成 VAN 后使用 **`/plan`** 做详细规划；若规划中标记了设计决策，再用 **`/creative`**。  
    - 规划（及可选创意）完成后使用 **`/build`** 实施。  
    - 实施完成后依次使用 **`/reflect`**、**`/archive`** 复盘并归档。  
    - 下一项任务可再次 **`/van`** 开始。
 
-3. **维护 Memory Bank**  
+4. **维护 Memory Bank**  
    - 任务与检查清单以 **`memory-bank/tasks.md`** 为准，实施与复盘过程中及时更新。  
    - 当前焦点与上下文写在 **`activeContext.md`**，便于跨会话衔接。
 
-4. **项目特定规则**  
+5. **项目特定规则**  
    - 机巢 MQTT 相关设计与实现，需参考项目 **`/docs`** 目录下的 MQTT 指南（见 `.cursor/rules/project-rules.mdc`）。
 
 ---

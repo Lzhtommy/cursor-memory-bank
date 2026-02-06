@@ -1,0 +1,73 @@
+---
+description: 项目架构与目录结构说明
+globs: **/*
+alwaysApply: true
+---
+
+## 项目名称
+
+无人机机巢 MQTT Mock 系统（Cursor Memory Bank 工作流样例仓库）
+
+## 项目描述
+
+本仓库同时承载：
+1. **Memory Bank 工作流**：在 Cursor 中通过结构化记忆与分模式工作流（VAN/PLAN/CREATIVE/BUILD/REFLECT/ARCHIVE）实现 AI 持续协作。
+2. **机巢 MQTT Mock 服务**：Python 实现的无人机机巢 MQTT 模拟服务，用于模拟机巢设备的所有 MQTT 通信、接收并响应下行指令、定时上报 OSD 状态。
+
+## 技术栈
+
+- **主要语言**：Python 3.x
+- **核心依赖**：paho-mqtt、PyYAML
+- **异步**：asyncio
+- **测试**：pytest、pytest-asyncio、pytest-mock、pytest-cov
+- **代码质量**：black、flake8、mypy
+
+## 架构模式
+
+分层 + 处理器注册。入口组装配置与各组件，消息经 MQTT 客户端进入路由器，按 method 分发到各 Handler，状态由 StateManager 统一维护，OSD 由 Scheduler 定时触发上报。
+
+## 目录结构
+
+```
+cursor-memory-bank/
+├── config/                 # 配置（示例 config.yaml.example）
+├── docs/                   # MQTT 等业务文档
+├── memory-bank/            # Memory Bank：tasks、activeContext、progress、归档、创意、复盘
+├── src/                    # 主代码
+│   ├── config.py          # 配置加载
+│   ├── main.py             # 入口、MockNest 类
+│   ├── mqtt_client.py      # MQTT 连接与收发
+│   ├── message_router.py   # 消息路由、按 method 分发
+│   ├── state_manager.py    # 机巢/无人机/任务状态
+│   ├── osd_generator.py    # OSD 数据生成
+│   ├── scheduler.py        # OSD 定时上报
+│   └── handlers/           # 指令处理器（base、drc、flight_task、payload、other）
+├── tests/                  # 测试
+│   ├── conftest.py         # pytest fixtures
+│   ├── unit/               # 单元测试
+│   └── integration/        # 集成测试
+└── .cursor/rules/          # Cursor 规则（含 isolation_rules 分层规则）
+```
+
+## 核心模块
+
+| 模块           | 路径               | 职责                         |
+|----------------|--------------------|------------------------------|
+| 配置           | src/config.py      | 加载 YAML、暴露 Config       |
+| 入口           | src/main.py        | 解析参数、组装并运行 MockNest |
+| MQTT 客户端    | src/mqtt_client.py | 连接、订阅、发布、回调       |
+| 消息路由       | src/message_router.py | 解析 method、调用 Handler、生成回复 |
+| 状态管理       | src/state_manager.py  | 机巢/无人机/任务状态         |
+| OSD 生成/调度  | src/osd_generator.py, scheduler.py | 生成 OSD、定时上报 |
+| 指令处理       | src/handlers/      | 各类下行指令的具体处理逻辑   |
+
+## 数据流
+
+1. MQTT 下行消息 → MQTTClient 回调 → MessageRouter.route()
+2. Router 按 message["method"] 选择 Handler → Handler 处理 + StateManager 更新 → 构造回复
+3. 回复与事件经 MQTTClient 发布到 services_reply / events
+4. Scheduler 定时调用 OSDGenerator → 发布 OSD 到 events
+
+## 依赖关系
+
+main 依赖 config、logger、mqtt_client、message_router、state_manager、osd_generator、scheduler、handlers；message_router 依赖 state_manager 与各 handler；handlers 依赖 base_handler 与 state_manager。

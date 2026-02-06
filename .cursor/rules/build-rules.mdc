@@ -1,0 +1,62 @@
+---
+description: 项目构建与部署规范
+globs: **/Dockerfile, **/docker-compose.*, **/*.yml, **/Makefile, **/requirements*.txt
+---
+
+# 构建规范
+
+## 构建/运行环境
+
+- Python：>= 3.9（建议 3.10+）
+- 包管理：pip
+- 依赖：`requirements.txt`（运行时），`requirements-dev.txt`（开发与测试）
+
+## 环境准备
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate   # Windows
+# source .venv/bin/activate  # Linux/macOS
+pip install -r requirements.txt
+pip install -r requirements-dev.txt   # 开发时
+```
+
+## 运行命令
+
+### 开发/本地运行
+
+```bash
+# 需先复制 config/config.yaml.example 为 config/config.yaml 并填写
+python -m src.main
+# 或指定配置文件
+python -m src.main -c config/config.yaml
+```
+
+### 测试
+
+```bash
+pytest
+pytest --cov=src --cov-report=term-missing
+```
+
+### 代码质量
+
+```bash
+black src tests
+flake8 src tests
+mypy src
+```
+
+## 环境变量
+
+| 变量名 | 说明 | 默认值 |
+|--------|------|--------|
+| [待补充] | 当前以 config.yaml 为主，可按需扩展环境变量覆盖 | - |
+
+## CI/CD
+
+当前未检测到 `.github/workflows` 或其它 CI 配置；如需可在此补充流水线说明。
+
+## 部署
+
+[待补充] 若需容器化，可增加 Dockerfile 与 docker-compose；部署步骤根据实际环境补充。

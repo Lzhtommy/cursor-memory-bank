@@ -1,0 +1,54 @@
+---
+description: Python 测试规范
+globs: **/test_*.py, **/*_test.py, **/tests/**/*.py, **/test/**/*.py
+---
+
+# Python 测试规范
+
+## 测试框架
+
+- 单元/集成：pytest
+- 异步：pytest-asyncio（asyncio_mode = auto，见 pytest.ini）
+-  Mock：pytest-mock、unittest.mock
+- 覆盖率：pytest-cov
+
+## 测试文件组织
+
+- 命名：`test_*.py`（与 pytest.ini 中 python_files 一致）
+- 位置：`tests/` 下，`unit/` 与 `integration/` 区分单元与集成
+- 与源码对应：如 `src/handlers/flight_task_handlers.py` → `tests/unit/handlers/test_flight_task_handlers.py`
+
+## 编写规范
+
+### 命名
+
+- 测试描述使用中文，表达“在什么条件下应得到什么结果”
+- 格式：`should [预期行为] when [条件]` 或等价中文
+
+### 结构（AAA）
+
+```python
+# Arrange - 准备配置、mock、fixture
+# Act - 调用被测函数/方法
+# Assert - 断言返回值或副作用
+```
+
+### 覆盖率
+
+- 单元测试覆盖率目标：≥ 80%
+- 核心业务（路由、状态、OSD、关键 handler）：≥ 90%
+
+## 运行测试
+
+```bash
+# 全部测试
+pytest
+
+# 带覆盖率
+pytest --cov=src --cov-report=term-missing
+
+# 仅单元
+pytest tests/unit -v
+```
+
+共用 fixture 与路径设置在 `tests/conftest.py`，新增通用 fixture 可放在该文件。

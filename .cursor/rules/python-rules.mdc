@@ -1,0 +1,46 @@
+---
+description: Python 核心开发规范
+globs: **/*.py
+---
+
+# Python 开发规范
+
+## 代码风格
+
+- 格式化：Black（见 requirements-dev.txt）
+- 静态检查：flake8、mypy
+- 缩进：4 空格
+- 最大行长：Black 默认 88，可保持一致
+
+## 命名规范
+
+| 类型     | 规范         | 示例            |
+|----------|--------------|-----------------|
+| 变量/参数 | snake_case   | `nest_sn`       |
+| 常量     | UPPER_SNAKE  | `MAX_RECONNECT` |
+| 函数/方法 | snake_case   | `handle_message` |
+| 类       | PascalCase   | `MessageRouter` |
+| 模块/文件 | snake_case   | `state_manager.py` |
+
+## 文件组织
+
+- 包：`src/` 下按模块分包，每包含 `__init__.py`
+- 入口：`src/main.py` 作为可执行入口，通过 `python -m src.main` 或安装后命令运行
+- 配置与业务文档：`config/`、`docs/` 与代码分离
+
+## 错误处理
+
+- 使用具体异常类型，避免裸 `except`
+- 配置/启动失败应打日志并退出，避免静默继续
+- 异步代码中异常需在任务内捕获或设置 exception handler，避免未观测的 Task 异常
+
+## 注释与文档
+
+- 公共模块、类、重要函数：写 docstring（本项目以中文为主）
+- 复杂逻辑处简短行内注释说明“为何如此”，避免重复代码的注释
+
+## 禁止事项
+
+- 不要在未读 Memory Bank 路径规则的情况下在 `memory-bank/` 外创建/修改核心记忆文件
+- 不要硬编码敏感配置（如 MQTT 密码）；使用 config 或环境变量
+- 不要在生产逻辑中写 print 调试；使用 `logger`
